@@ -4,9 +4,11 @@ interface FeatureItem {
   iconBoxSize: string;
   iconSize: string;
   icon: string;
+  badge?: string;
   title: string;
   subtitle?: string;
   description: string;
+  footerMeta?: string;
   justifyBetween?: boolean;
   balanceTitle?: boolean;
   tabularSubtitle?: boolean;
@@ -19,10 +21,12 @@ const FEATURES: FeatureItem[] = [
     iconBoxSize: 'w-12 h-12',
     iconSize: 'text-[24px]',
     icon: 'alt_route',
+    badge: 'Core Engine',
     title: 'Per-App Audio Routing',
     subtitle: 'Immediate WASAPI stream redirection',
     description:
       'Drag any active application onto an output device card to redirect its audio immediately—no app restarts required. Switch between interactive Matrix and read-only Node Graph views anytime.',
+    footerMeta: 'Matrix + Node Graph',
     justifyBetween: true,
   },
   {
@@ -31,10 +35,12 @@ const FEATURES: FeatureItem[] = [
     iconBoxSize: 'w-12 h-12',
     iconSize: 'text-[24px]',
     icon: 'memory',
+    badge: 'Efficiency',
     title: 'Low-Memory System Tray',
     subtitle: 'Frees ~130 MB RAM when closed',
     description:
       'Closing the window minimizes AudioFork to the Windows taskbar tray and unloads the WebView2 frontend, leaving only the lightweight Rust backend running.',
+    footerMeta: 'Rust Backend Only',
     justifyBetween: true,
     balanceTitle: true,
     tabularSubtitle: true,
@@ -76,6 +82,21 @@ export function Features() {
     <section id="features" className="py-section px-page-margin">
       <div className="max-w-[1160px] mx-auto">
         <div className="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span
+              className="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+            >
+              tune
+            </span>
+            <span
+              data-design-text-token="label-sm"
+              className="font-mono text-label-sm uppercase tracking-wider"
+            >
+              Capabilities
+            </span>
+          </div>
+
           <h2
             data-design-text-token="headline-lg"
             className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
@@ -95,50 +116,81 @@ export function Features() {
           {FEATURES.map((feature) => (
             <article
               key={feature.title}
-              className={`${feature.colSpan} bg-light-surface-container-low rounded-xl ${
+              className={`${feature.colSpan} group bg-light-surface-container-low border border-light-outline-variant/40 hover:bg-light-surface-container hover:border-light-primary/40 transition-all rounded-xl ${
                 feature.padding
               } flex flex-col ${
                 feature.justifyBetween ? 'justify-between ' : ''
               }gap-gutter-md h-full`}
             >
-              <header className="flex items-center gap-gutter-md">
-                <div
-                  className={`${feature.iconBoxSize} rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0`}
+              <div className="flex flex-col gap-gutter-md">
+                <header className="flex items-start justify-between gap-gutter-md">
+                  <div className="flex items-center gap-gutter-md min-w-0">
+                    <div
+                      className={`${feature.iconBoxSize} rounded-md bg-light-secondary-container text-light-on-secondary-container group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors flex items-center justify-center shrink-0`}
+                    >
+                      <span
+                        className={`material-symbols-outlined ${feature.iconSize}`}
+                        aria-hidden="true"
+                      >
+                        {feature.icon}
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <h3
+                        data-design-text-token="title-lg"
+                        className={`font-headline text-title-lg text-light-on-surface${
+                          feature.balanceTitle ? ' text-balance' : ''
+                        }`}
+                      >
+                        {feature.title}
+                      </h3>
+                      {feature.subtitle && (
+                        <p
+                          data-design-text-token="body-sm"
+                          className={`font-body text-body-sm text-light-on-surface-variant${
+                            feature.tabularSubtitle ? ' tabular-nums' : ''
+                          }`}
+                        >
+                          {feature.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {feature.badge && (
+                    <span
+                      data-design-text-token="label-sm"
+                      className="font-mono text-label-sm uppercase tracking-wider px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 text-light-on-surface-variant shrink-0"
+                    >
+                      {feature.badge}
+                    </span>
+                  )}
+                </header>
+
+                <p
+                  data-design-text-token="body-md"
+                  className="font-body text-body-md text-light-on-surface-variant"
                 >
+                  {feature.description}
+                </p>
+              </div>
+
+              {feature.footerMeta && (
+                <footer className="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
                   <span
-                    className={`material-symbols-outlined ${feature.iconSize}`}
+                    data-design-text-token="mono-sm"
+                    className="font-mono text-mono-sm text-light-on-surface-variant"
+                  >
+                    {feature.footerMeta}
+                  </span>
+                  <span
+                    className="material-symbols-outlined text-[18px] text-light-primary opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"
                     aria-hidden="true"
                   >
-                    {feature.icon}
+                    arrow_forward
                   </span>
-                </div>
-                <div>
-                  <h3
-                    data-design-text-token="title-lg"
-                    className={`font-headline text-title-lg text-light-on-surface${
-                      feature.balanceTitle ? ' text-balance' : ''
-                    }`}
-                  >
-                    {feature.title}
-                  </h3>
-                  {feature.subtitle && (
-                    <p
-                      data-design-text-token="body-sm"
-                      className={`font-body text-body-sm text-light-on-surface-variant${
-                        feature.tabularSubtitle ? ' tabular-nums' : ''
-                      }`}
-                    >
-                      {feature.subtitle}
-                    </p>
-                  )}
-                </div>
-              </header>
-              <p
-                data-design-text-token="body-md"
-                className="font-body text-body-md text-light-on-surface-variant"
-              >
-                {feature.description}
-              </p>
+                </footer>
+              )}
             </article>
           ))}
         </div>

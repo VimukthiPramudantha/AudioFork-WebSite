@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { useLatestRelease } from '../hooks/useLatestRelease';
+
 interface InstallerOption {
   title: string;
   badge: string;
@@ -9,11 +12,11 @@ interface InstallerOption {
   tabularFilename?: boolean;
 }
 
-const INSTALLERS: InstallerOption[] = [
+const getInstallers = (version: string): InstallerOption[] => [
   {
     title: 'NSIS Installer',
     badge: 'Recommended',
-    filename: 'audiofork_0.2.0_x64-setup.exe',
+    filename: `audiofork_${version}_x64-setup.exe`,
     description:
       'Guided setup with Start Menu shortcut and built-in one-tap updater support.',
     buttonLabel: 'Download .exe',
@@ -24,7 +27,7 @@ const INSTALLERS: InstallerOption[] = [
   {
     title: 'MSI Package',
     badge: 'Windows Installer',
-    filename: 'audiofork_0.2.0_x64_en-US.msi',
+    filename: `audiofork_${version}_x64_en-US.msi`,
     description:
       'Standard Windows Installer package for clean system-wide deployment.',
     buttonLabel: 'Download .msi',
@@ -43,6 +46,9 @@ const INSTALLERS: InstallerOption[] = [
 ];
 
 export function Download() {
+  const { tag, version } = useLatestRelease();
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const installers = getInstallers(version);
   return (
     <section
       id="download"
@@ -54,7 +60,7 @@ export function Download() {
             data-design-text-token="headline-lg"
             className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
           >
-            Download AudioFork v0.2.0
+            Download AudioFork {tag}
           </h2>
           <p
             data-design-text-token="body-lg"
@@ -66,7 +72,12 @@ export function Download() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-          {INSTALLERS.map((item) => (
+          {installers.map((item, index) => {
+            const isHighlighted =
+              hoveredIndex === index ||
+              (hoveredIndex === null && Boolean(item.recommended));
+
+            return (
             <article
               key={item.title}
               className={`bg-light-surface-container-lowest rounded-xl p-gutter-xl${
@@ -109,14 +120,16 @@ export function Download() {
               </div>
               <footer>
                 <a
-                  href="https://github.com/VimukthiPramudantha/audiofork/releases/latest"
+                  href={`https://github.com/VimukthiPramudantha/audiofork/releases/download/${tag}/${item.filename}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
                   className={`w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full ${
-                    item.recommended
-                      ? 'bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:shadow-md'
-                      : 'bg-light-secondary-container text-light-on-secondary-container hover:shadow-sm'
-                  } transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary`}
+                    isHighlighted
+                      ? 'bg-light-primary text-light-on-primary shadow-md scale-[1.02]'
+                      : 'bg-light-secondary-container text-light-on-secondary-container scale-100'
+                  } transition-all duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary`}
                 >
                   <span
                     className="material-symbols-outlined text-[18px]"
@@ -133,7 +146,8 @@ export function Download() {
                 </a>
               </footer>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* System Requirements & Architecture Tonal Strip */}
