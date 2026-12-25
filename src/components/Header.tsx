@@ -126,16 +126,19 @@ export function Header() {
             </span>
           </div>
 
-          <md-filled-tonal-icon-button
+          <button
+            type="button"
             onClick={handleThemeChange}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
-            <md-icon>
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                {isDark ? 'light_mode' : 'dark_mode'}
-              </span>
-            </md-icon>
-          </md-filled-tonal-icon-button>
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              {isDark ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
         </div>
       </div>
     </header>

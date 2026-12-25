@@ -79,6 +79,10 @@ html.dark {
   filter: invert(0.92) hue-rotate(180deg);
 }
 
+html.dark #github img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spin-ring,
   section {
