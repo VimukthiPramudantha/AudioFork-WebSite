@@ -21,21 +21,47 @@ interface GitHubStats {
 
 const REPO = 'VimukthiPramudantha/audiofork';
 const REPO_URL = `https://github.com/${REPO}`;
+const CACHE_KEY = 'audiofork_github_stats_v1';
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 export function GitHubSection() {
-  const [stats, setStats] = useState<GitHubStats>({
-    stars: null,
-    forks: null,
-    releases: null,
-    latestTag: 'v0.2.0',
-    latestDownloads: null,
-    allTimeDownloads: null,
-    deploymentStatus: 'Passing',
-    contributors: [],
+  const [stats, setStats] = useState<GitHubStats>(() => {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { ts: number; data: GitHubStats };
+        if (Date.now() - parsed.ts < CACHE_TTL_MS) {
+          return parsed.data;
+        }
+      }
+    } catch {
+    }
+    return {
+      stars: null,
+      forks: null,
+      releases: null,
+      latestTag: 'v0.2.0',
+      latestDownloads: null,
+      allTimeDownloads: null,
+      deploymentStatus: 'Passing',
+      contributors: [],
+    };
   });
 
   useEffect(() => {
     let active = true;
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { ts: number; data: GitHubStats };
+        if (Date.now() - parsed.ts < CACHE_TTL_MS) {
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     const headers = { Accept: 'application/vnd.github+json' };
 
     Promise.allSettled([
@@ -97,7 +123,7 @@ export function GitHubSection() {
           )
         : null;
 
-      setStats({
+      const nextStats: GitHubStats = {
         stars:
           typeof repoData?.stargazers_count === 'number'
             ? repoData.stargazers_count
@@ -112,7 +138,17 @@ export function GitHubSection() {
         allTimeDownloads,
         deploymentStatus,
         contributors: contributorsData,
-      });
+      };
+
+      setStats(nextStats);
+      try {
+        sessionStorage.setItem(
+          CACHE_KEY,
+          JSON.stringify({ ts: Date.now(), data: nextStats }),
+        );
+      } catch {
+        // Ignore storage errors
+      }
     });
 
     return () => {
