@@ -4,7 +4,12 @@ const FALLBACK_TAG = 'v0.2.0';
 const GITHUB_LATEST_RELEASE_URL =
   'https://api.github.com/repos/VimukthiPramudantha/audiofork/releases/latest';
 
-let cachedTagPromise: Promise<string> | null = null;
+interface ReleaseInfo {
+  tag: string;
+  assetDownloads: Record<string, number>;
+}
+
+let cachedReleasePromise: Promise<ReleaseInfo> | null = null;
 
 function normalizeTag(rawTag: string): string {
   const trimmed = rawTag.trim();
@@ -12,34 +17,57 @@ function normalizeTag(rawTag: string): string {
   return trimmed.startsWith('v') ? trimmed : `v${trimmed}`;
 }
 
-function fetchLatestTag(): Promise<string> {
-  if (!cachedTagPromise) {
-    cachedTagPromise = fetch(GITHUB_LATEST_RELEASE_URL, {
+function fetchLatestRelease(): Promise<ReleaseInfo> {
+  if (!cachedReleasePromise) {
+    cachedReleasePromise = fetch(GITHUB_LATEST_RELEASE_URL, {
       headers: { Accept: 'application/vnd.github+json' },
     })
       .then((res) => {
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-        return res.json() as Promise<{ tag_name?: string }>;
+        return res.json() as Promise<{
+          tag_name?: string;
+          assets?: Array<{ name?: string; download_count?: number }>;
+        }>;
       })
-      .then((data) => normalizeTag(data.tag_name ?? FALLBACK_TAG))
-      .catch(() => FALLBACK_TAG);
+      .then((data) => {
+        const assetDownloads: Record<string, number> = {};
+        if (Array.isArray(data.assets)) {
+          for (const asset of data.assets) {
+            if (asset.name && typeof asset.download_count === 'number') {
+              assetDownloads[asset.name] = asset.download_count;
+            }
+          }
+        }
+        return {
+          tag: normalizeTag(data.tag_name ?? FALLBACK_TAG),
+          assetDownloads,
+        };
+      })
+      .catch(() => ({ tag: FALLBACK_TAG, assetDownloads: {} }));
   }
-  return cachedTagPromise;
+  return cachedReleasePromise;
 }
 
 export function useLatestRelease() {
-  const [tag, setTag] = useState(FALLBACK_TAG);
+  const [release, setRelease] = useState<ReleaseInfo>({
+    tag: FALLBACK_TAG,
+    assetDownloads: {},
+  });
 
   useEffect(() => {
     let active = true;
-    fetchLatestTag().then((latest) => {
-      if (active) setTag(latest);
+    fetchLatestRelease().then((latest) => {
+      if (active) setRelease(latest);
     });
     return () => {
       active = false;
     };
   }, []);
 
-  const version = tag.replace(/^v/, '');
-  return { tag, version };
+  const version = release.tag.replace(/^v/, '');
+  return {
+    tag: release.tag,
+    version,
+    assetDownloads: release.assetDownloads,
+  };
 }

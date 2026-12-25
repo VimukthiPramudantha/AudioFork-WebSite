@@ -37,7 +37,7 @@ const getInstallers = (version: string): InstallerOption[] => [
   {
     title: 'Portable Build',
     badge: 'No Install',
-    filename: 'AudioFork-portable-x64.exe',
+    filename: 'audiofork-portable.exe',
     description:
       'Run directly from any folder or USB drive without modifying Windows registry entries.',
     buttonLabel: 'Download Portable',
@@ -46,7 +46,7 @@ const getInstallers = (version: string): InstallerOption[] => [
 ];
 
 export function Download() {
-  const { tag, version } = useLatestRelease();
+  const { tag, version, assetDownloads } = useLatestRelease();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const installers = getInstallers(version);
   return (
@@ -118,7 +118,7 @@ export function Download() {
                   {item.description}
                 </p>
               </div>
-              <footer>
+              <footer className="flex flex-col gap-gutter-xs">
                 <a
                   href={`https://github.com/VimukthiPramudantha/audiofork/releases/download/${tag}/${item.filename}`}
                   target="_blank"
@@ -144,6 +144,14 @@ export function Download() {
                     {item.buttonLabel}
                   </span>
                 </a>
+                <p
+                  data-design-text-token="mono-sm"
+                  className="font-mono text-mono-sm text-light-on-surface-variant text-center tabular-nums"
+                >
+                  {typeof assetDownloads[item.filename] === 'number'
+                    ? `${assetDownloads[item.filename].toLocaleString()} downloads (${tag})`
+                    : `Release ${tag}`}
+                </p>
               </footer>
             </article>
             );
