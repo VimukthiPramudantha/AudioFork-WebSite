@@ -1,6 +1,8 @@
 import logoBlack from '../assets/logo-black.png';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 
 export function Header() {
+  const { tag } = useLatestRelease();
   return (
     <header className="sticky top-0 z-30 bg-light-surface/95">
       <div className="max-w-[1160px] mx-auto px-page-margin h-[72px] flex items-center justify-between gap-gutter-md">
@@ -17,7 +19,7 @@ export function Header() {
             data-design-text-token="title-md"
             className="font-headline text-title-md text-light-on-surface"
           >
-            audiofork.app
+            AudioFork
           </span>
         </a>
 
@@ -68,7 +70,7 @@ export function Header() {
               data-design-text-token="label-sm"
               className="font-mono text-label-sm px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums"
             >
-              v0.2.0
+              {tag}
             </span>
             <span
               data-design-text-token="label-sm"

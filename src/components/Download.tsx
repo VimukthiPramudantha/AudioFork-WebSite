@@ -1,3 +1,5 @@
+import { useLatestRelease } from '../hooks/useLatestRelease';
+
 interface InstallerOption {
   title: string;
   badge: string;
@@ -9,11 +11,11 @@ interface InstallerOption {
   tabularFilename?: boolean;
 }
 
-const INSTALLERS: InstallerOption[] = [
+const getInstallers = (version: string): InstallerOption[] => [
   {
     title: 'NSIS Installer',
     badge: 'Recommended',
-    filename: 'audiofork_0.2.0_x64-setup.exe',
+    filename: `audiofork_${version}_x64-setup.exe`,
     description:
       'Guided setup with Start Menu shortcut and built-in one-tap updater support.',
     buttonLabel: 'Download .exe',
@@ -24,7 +26,7 @@ const INSTALLERS: InstallerOption[] = [
   {
     title: 'MSI Package',
     badge: 'Windows Installer',
-    filename: 'audiofork_0.2.0_x64_en-US.msi',
+    filename: `audiofork_${version}_x64_en-US.msi`,
     description:
       'Standard Windows Installer package for clean system-wide deployment.',
     buttonLabel: 'Download .msi',
@@ -43,6 +45,8 @@ const INSTALLERS: InstallerOption[] = [
 ];
 
 export function Download() {
+  const { tag, version } = useLatestRelease();
+  const installers = getInstallers(version);
   return (
     <section
       id="download"
@@ -54,7 +58,7 @@ export function Download() {
             data-design-text-token="headline-lg"
             className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
           >
-            Download AudioFork v0.2.0
+            Download AudioFork {tag}
           </h2>
           <p
             data-design-text-token="body-lg"
@@ -66,7 +70,7 @@ export function Download() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-          {INSTALLERS.map((item) => (
+          {installers.map((item) => (
             <article
               key={item.title}
               className={`bg-light-surface-container-lowest rounded-xl p-gutter-xl${
