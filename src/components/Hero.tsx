@@ -35,11 +35,7 @@ export function Hero() {
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-on-surface text-light-surface">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-success"
-                aria-hidden="true"
-              />
-              <span
+                            <span
                 data-design-text-token="mono-sm"
                 className="font-mono text-mono-sm uppercase tracking-wider"
               >
