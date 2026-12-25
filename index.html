@@ -1,12 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>audiofork-website</title>
+    <title>AudioFork — Every app, its own output.</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'success': '#1E7E4E',
+              'on-success': '#FFFFFF',
+              'warning': '#9C5C00',
+              'on-warning': '#FFFFFF',
+              'light-primary': '#0041A2',
+              'light-on-primary': '#FFFFFF',
+              'light-primary-container': '#0B57D0',
+              'light-on-primary-container': '#FFFFFF',
+              'light-secondary': '#4B5D8C',
+              'light-on-secondary': '#FFFFFF',
+              'light-secondary-container': '#DAE2FF',
+              'light-on-secondary-container': '#001847',
+              'light-background': '#FAF8FF',
+              'light-on-background': '#191B23',
+              'light-surface': '#FAF8FF',
+              'light-surface-container-lowest': '#FFFFFF',
+              'light-surface-container-low': '#F2F3FC',
+              'light-surface-container': '#ECEEF8',
+              'light-surface-container-high': '#E5E7F2',
+              'light-surface-container-highest': '#DFE1EC',
+              'light-on-surface': '#191B23',
+              'light-on-surface-variant': '#424654',
+              'light-outline': '#737785',
+              'light-outline-variant': '#C3C6D6',
+            },
+            borderRadius: {
+              'sm': '8px',
+              'DEFAULT': '12px',
+              'md': '16px',
+              'lg': '24px',
+              'xl': '28px',
+              'full': '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              'section': '64px',
+              'page-margin': '24px',
+            },
+            fontFamily: {
+              'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+              'body': ['"Roboto"', 'sans-serif'],
+              'mono': ['"Roboto Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': ['60px', { lineHeight: '64px', letterSpacing: '-1.8px', fontWeight: '800' }],
+              'display-lg-mobile': ['38px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+              'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+              'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+              'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+              'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+              'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+              'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+              'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+              'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            },
+          }
+        }
+      };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   </head>
-  <body>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
