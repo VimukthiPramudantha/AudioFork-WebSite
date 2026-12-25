@@ -31,12 +31,25 @@ export function Hero() {
   return (
     <section className="pt-gutter-xl pb-section px-page-margin">
       <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Left Column: Bold Display + Compact Routing Card + 3 Mini Tiles + Dual Action Pills */}
+        {/* Left Column: Commanding M3 Display + Precision Routing Card + 3 Spec Tiles + Dual Action Pills */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-on-surface text-light-surface">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-success"
+                aria-hidden="true"
+              />
+              <span
+                data-design-text-token="mono-sm"
+                className="font-mono text-mono-sm uppercase tracking-wider"
+              >
+                Windows WASAPI Engine
+              </span>
+            </div>
+
             <h1
               data-design-text-token="display-lg"
-              className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+              className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance tracking-tight"
             >
               AudioFork.
             </h1>
@@ -44,17 +57,17 @@ export function Hero() {
               data-design-text-token="body-lg"
               className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-xl"
             >
-              Every app, its own output. Route running Windows apps to any playback
-              device in real time—music on speakers, calls on headphones, quietly from
-              your tray.
+              Total control over every Windows audio stream. Isolate, reroute, and
+              shape any running process to any output device in real time—zero
+              compromise, quietly from your tray.
             </p>
           </div>
 
-          {/* Compact M3 Tonal Routing Widget */}
-          <div className="bg-light-surface-container-low rounded-xl p-gutter-md flex flex-col gap-gutter-md max-w-xl">
-            <div className="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+          {/* High-Contrast M3 Tonal Routing Widget */}
+          <div className="bg-light-surface-container-low border border-light-outline-variant/40 rounded-xl p-gutter-md flex flex-col gap-gutter-md max-w-xl shadow-sm">
+            <div className="bg-light-surface-container-lowest border border-light-outline-variant/30 rounded-lg p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
               <div className="flex items-center gap-gutter-md min-w-0">
-                <div className="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-md bg-light-on-surface text-light-surface flex items-center justify-center shrink-0">
                   <span
                     className="material-symbols-outlined text-[22px]"
                     aria-hidden="true"
@@ -72,9 +85,9 @@ export function Hero() {
                     </span>
                     <span
                       data-design-text-token="label-sm"
-                      className="font-mono text-label-sm text-success shrink-0"
+                      className="font-mono text-label-sm uppercase tracking-wider text-success shrink-0"
                     >
-                      Live
+                      Active
                     </span>
                   </div>
                   <div className="flex items-center gap-gutter-sm mt-1.5">
@@ -97,7 +110,7 @@ export function Hero() {
               <a
                 href="#download"
                 aria-label="Download AudioFork"
-                className="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-primary-container hover:shadow-md transition-all"
+                className="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-primary-container hover:shadow-md active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 <span
                   className="material-symbols-outlined text-[20px]"
@@ -113,7 +126,7 @@ export function Hero() {
               {MINI_TILES.map((tile) => (
                 <div
                   key={tile.title}
-                  className="bg-light-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-xs"
+                  className="bg-light-surface-container-lowest border border-light-outline-variant/30 hover:border-light-primary/50 transition-colors rounded-md p-gutter-md flex flex-col gap-gutter-xs"
                 >
                   <span
                     className="material-symbols-outlined text-[20px] text-light-primary"
@@ -167,7 +180,7 @@ export function Hero() {
                 href="https://github.com/VimukthiPramudantha/audiofork"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                className="inline-flex items-center justify-between px-gutter-lg py-3 rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-transparent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
                 <span
                   data-design-text-token="label-lg"
@@ -213,8 +226,8 @@ export function Hero() {
               </text>
             </svg>
 
-            <div className="absolute inset-12 rounded-full bg-light-surface-container-low shadow-sm flex items-center justify-center">
-              <div className="w-32 h-32 rounded-full bg-light-surface-container-lowest shadow-sm flex items-center justify-center">
+            <div className="absolute inset-12 rounded-full bg-light-surface-container-low border border-light-outline-variant/40 shadow-sm flex items-center justify-center">
+              <div className="w-32 h-32 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 shadow-md flex items-center justify-center">
                 <img
                   src={logoBlack}
                   alt="AudioFork emblem"
@@ -223,7 +236,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="absolute bottom-8 right-4 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+            <div className="absolute bottom-8 right-4 px-3.5 py-1.5 rounded-full bg-light-on-surface text-light-surface shadow-md">
               <span
                 data-design-text-token="mono-sm"
                 className="font-mono text-mono-sm tabular-nums"
