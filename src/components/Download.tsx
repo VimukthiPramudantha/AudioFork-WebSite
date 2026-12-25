@@ -120,7 +120,7 @@ export function Download() {
               </div>
               <footer className="flex flex-col gap-gutter-xs">
                 <a
-                  href={`https://github.com/VimukthiPramudantha/audiofork/releases/download/${tag}/${item.filename}`}
+                  href={`https://github.com/VimukthiPramudantha/audiofork/releases/latest/download/${item.filename}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => setHoveredIndex(index)}
@@ -149,8 +149,8 @@ export function Download() {
                   className="font-mono text-mono-sm text-light-on-surface-variant text-center tabular-nums"
                 >
                   {typeof assetDownloads[item.filename] === 'number'
-                    ? `${assetDownloads[item.filename].toLocaleString()} downloads (${tag})`
-                    : `Release ${tag}`}
+                    ? `${assetDownloads[item.filename].toLocaleString()} downloads`
+                    : ' downloads'}
                 </p>
               </footer>
             </article>
