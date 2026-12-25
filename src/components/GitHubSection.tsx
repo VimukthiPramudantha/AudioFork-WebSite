@@ -21,13 +21,14 @@ interface GitHubStats {
 
 const REPO = 'VimukthiPramudantha/audiofork';
 const REPO_URL = `https://github.com/${REPO}`;
-const CACHE_KEY = 'audiofork_github_stats_v1';
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_KEY = 'audiofork_github_stats_v2';
+const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 
 export function GitHubSection() {
+  const [rateLimited, setRateLimited] = useState(false);
   const [stats, setStats] = useState<GitHubStats>(() => {
     try {
-      const raw = sessionStorage.getItem(CACHE_KEY);
+      const raw = localStorage.getItem(CACHE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as { ts: number; data: GitHubStats };
         if (Date.now() - parsed.ts < CACHE_TTL_MS) {
@@ -51,7 +52,7 @@ export function GitHubSection() {
   useEffect(() => {
     let active = true;
     try {
-      const raw = sessionStorage.getItem(CACHE_KEY);
+      const raw = localStorage.getItem(CACHE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as { ts: number; data: GitHubStats };
         if (Date.now() - parsed.ts < CACHE_TTL_MS) {
@@ -64,7 +65,25 @@ export function GitHubSection() {
 
     const headers = { Accept: 'application/vnd.github+json' };
 
-    Promise.allSettled([
+    fetch('/.netlify/functions/github-stats')
+      .then((r) => (r.ok ? (r.json() as Promise<GitHubStats>) : null))
+      .then((fnData) => {
+        if (!active) return;
+        if (fnData && (fnData.stars !== null || fnData.releases !== null)) {
+          setStats(fnData);
+          setRateLimited(false);
+          try {
+            localStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({ ts: Date.now(), data: fnData }),
+            );
+          } catch {
+            // Ignore storage errors
+          }
+          return;
+        }
+
+        return Promise.allSettled([
       fetch(`https://api.github.com/repos/${REPO}`, { headers }).then((r) =>
         r.ok ? r.json() : null,
       ),
@@ -141,14 +160,19 @@ export function GitHubSection() {
       };
 
       setStats(nextStats);
-      try {
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ ts: Date.now(), data: nextStats }),
-        );
-      } catch {
-        // Ignore storage errors
+      if (repoData || releasesData) {
+        setRateLimited(false);
+        try {
+          localStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ ts: Date.now(), data: nextStats }),
+          );
+        } catch {
+        }
+      } else {
+        setRateLimited(true);
       }
+    });
     });
 
     return () => {
@@ -235,6 +259,15 @@ export function GitHubSection() {
               Live repository telemetry, automated release builds, and the
               contributors behind AudioFork.
             </p>
+            {rateLimited && (
+              <p
+                data-design-text-token="body-sm"
+                className="font-mono text-body-sm text-warning"
+              >
+                GitHub API rate limit reached for this IP - live numbers will
+                resume automatically once the limit resets.
+              </p>
+            )}
           </div>
 
           <a
