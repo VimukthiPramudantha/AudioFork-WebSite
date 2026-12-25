@@ -1,32 +1,41 @@
-# React + TypeScript + Vite
+# AudioFork Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Official landing page for [AudioFork](https://github.com/VimukthiPramudantha/audiofork) — a per-app Windows WASAPI audio router built with Rust and Tauri v2.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework**: React 19 + TypeScript + Vite
+- **Design System**: Google Material Design 3 (M3) with Poppins & Roboto Mono typography
+- **Linting**: Oxlint
+- **Hosting & Caching**: Netlify + Netlify Functions (`netlify/functions/github-stats.ts`)
+- **CI**: GitHub Actions (`.github/workflows/ci.yml`)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dynamic GitHub Release Integration**: Automatically fetches the latest release tag and links installer downloads (`.exe`, `.msi`, portable) directly to the versioned GitHub Release assets.
+- **Live GitHub Telemetry**: Displays repository stars, forks, releases, latest & all-time downloads, CI/CD deployment status, and contributors with 12-hour Netlify CDN caching (and 12-hour `localStorage` fallback locally).
+- **Animated Theme Switcher**: Circular reveal light/dark theme transition using the View Transitions API, plus theme-adaptive browser favicons.
 
-## Expanding the Oxlint configuration
+## Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```bash
+# Install dependencies
+npm install
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# Start local dev server
+npm run dev
+
+# Lint
+npm run lint
+
+# Production build
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Netlify Deployment
+
+The site is configured for Netlify hosting:
+- **Build command**: `npm run build`
+- **Publish directory**: `dist`
+- **Functions directory**: `netlify/functions`
+- **Optional environment variable**: Set `GITHUB_TOKEN` in Netlify site settings to raise GitHub API rate limits for `netlify/functions/github-stats.ts`.
