@@ -13,6 +13,8 @@ interface GitHubStats {
   forks: number | null;
   releases: number | null;
   latestTag: string;
+  latestDownloads: number | null;
+  allTimeDownloads: number | null;
   deploymentStatus: 'Passing' | 'Running' | 'Failed' | 'Unknown';
   contributors: Contributor[];
 }
@@ -26,6 +28,8 @@ export function GitHubSection() {
     forks: null,
     releases: null,
     latestTag: 'v0.2.0',
+    latestDownloads: null,
+    allTimeDownloads: null,
     deploymentStatus: 'Passing',
     contributors: [],
   });
@@ -76,6 +80,23 @@ export function GitHubSection() {
         }
       }
 
+      const sumAssets = (
+        assets?: Array<{ download_count?: number }>,
+      ): number =>
+        Array.isArray(assets)
+          ? assets.reduce((sum, a) => sum + (a.download_count ?? 0), 0)
+          : 0;
+
+      const latestDownloads = releasesData?.[0]
+        ? sumAssets(releasesData[0].assets)
+        : null;
+      const allTimeDownloads = releasesData
+        ? releasesData.reduce(
+            (total, rel) => total + sumAssets(rel.assets),
+            0,
+          )
+        : null;
+
       setStats({
         stars:
           typeof repoData?.stargazers_count === 'number'
@@ -87,6 +108,8 @@ export function GitHubSection() {
             : null,
         releases: releasesData ? releasesData.length : null,
         latestTag: releasesData?.[0]?.tag_name ?? 'v0.2.0',
+        latestDownloads,
+        allTimeDownloads,
         deploymentStatus,
         contributors: contributorsData,
       });
@@ -115,6 +138,24 @@ export function GitHubSection() {
       label: 'Releases',
       value: stats.releases !== null ? stats.releases.toLocaleString() : '—',
       sub: `Latest ${stats.latestTag}`,
+    },
+    {
+      icon: 'download',
+      label: 'Latest Downloads',
+      value:
+        stats.latestDownloads !== null
+          ? stats.latestDownloads.toLocaleString()
+          : '—',
+      sub: `For ${stats.latestTag}`,
+    },
+    {
+      icon: 'cloud_download',
+      label: 'All-Time Downloads',
+      value:
+        stats.allTimeDownloads !== null
+          ? stats.allTimeDownloads.toLocaleString()
+          : '—',
+      sub: 'Across all releases',
     },
     {
       icon: 'rocket_launch',
@@ -181,8 +222,8 @@ export function GitHubSection() {
           </a>
         </div>
 
-        {/* 4 M3 Metric Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md mb-gutter-md">
+        {/* 6 M3 Metric Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md mb-gutter-md">
           {metricCards.map((card) => (
             <article
               key={card.label}
