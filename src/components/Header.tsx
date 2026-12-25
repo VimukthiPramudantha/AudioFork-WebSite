@@ -1,5 +1,4 @@
-const LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDiZIYziDYYQGuL9EgTvcufm1hcvLP1QIEwtl1KuEZQN_fEqkd1k8s_Iq976Hg0Wy8YS_hCKcw_xTRU-iHixyW0QgNIhwDqWy8SdyXSxsH_MzRnMDw65Lgbfu9uYXddiZqJn5wdkVvVxwZLNGvwgeln7OAAXLH_I_EJ60idAm7cLQvNZ2yrd0OssqrzV1A3z0PwbQfKq5upVBgrrOvRtb3_xfk0ZwrFXOiey2h-ezh3HNfxtZ8p390BOKEW';
+import logoBlack from '../assets/logo-black.png';
 
 export function Header() {
   return (
@@ -10,7 +9,7 @@ export function Header() {
           className="inline-flex items-center gap-gutter-sm px-2 py-1 rounded-full hover:bg-light-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <img
-            src={LOGO_URL}
+            src={logoBlack}
             alt="AudioFork logo"
             className="w-6 h-6 object-contain"
           />

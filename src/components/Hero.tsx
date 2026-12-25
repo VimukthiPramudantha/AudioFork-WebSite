@@ -1,5 +1,4 @@
-const EMBLEM_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDiZIYziDYYQGuL9EgTvcufm1hcvLP1QIEwtl1KuEZQN_fEqkd1k8s_Iq976Hg0Wy8YS_hCKcw_xTRU-iHixyW0QgNIhwDqWy8SdyXSxsH_MzRnMDw65Lgbfu9uYXddiZqJn5wdkVvVxwZLNGvwgeln7OAAXLH_I_EJ60idAm7cLQvNZ2yrd0OssqrzV1A3z0PwbQfKq5upVBgrrOvRtb3_xfk0ZwrFXOiey2h-ezh3HNfxtZ8p390BOKEW';
+import logoBlack from '../assets/logo-black.png';
 
 interface MiniTile {
   icon: string;
@@ -217,7 +216,7 @@ export function Hero() {
             <div className="absolute inset-12 rounded-full bg-light-surface-container-low shadow-sm flex items-center justify-center">
               <div className="w-32 h-32 rounded-full bg-light-surface-container-lowest shadow-sm flex items-center justify-center">
                 <img
-                  src={EMBLEM_URL}
+                  src={logoBlack}
                   alt="AudioFork emblem"
                   className="w-16 h-16 object-contain"
                 />
