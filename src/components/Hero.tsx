@@ -87,11 +87,8 @@ export function Hero() {
                     </span>
                   </div>
                   <div className="flex items-center gap-gutter-sm mt-1.5">
-                    <div className="w-32 sm:w-44 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
-                      <div
-                        className="h-full bg-light-primary rounded-full"
-                        style={{ width: '78%' }}
-                      />
+                    <div className="w-32 sm:w-44">
+                      <md-linear-progress value={0.78} />
                     </div>
                     <span
                       data-design-text-token="mono-sm"
@@ -152,45 +149,26 @@ export function Hero() {
 
             {/* 2 Wide M3 Action Pills */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-              <a
-                href="#download"
-                data-component-id="m3-filled-button"
-                data-component-type="button"
-                data-component-variant="filled"
-                className="inline-flex items-center justify-between px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-              >
-                <span
-                  data-design-text-token="label-lg"
-                  className="font-body text-label-lg"
-                >
-                  Download for Windows
-                </span>
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  arrow_outward
-                </span>
-              </a>
-              <a
+              <md-filled-button href="#download">
+                Download for Windows
+                <md-icon slot="trailing-icon">
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    arrow_outward
+                  </span>
+                </md-icon>
+              </md-filled-button>
+              <md-outlined-button
                 href="https://github.com/VimukthiPramudantha/audiofork"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between px-gutter-lg py-3 rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-transparent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
-                <span
-                  data-design-text-token="label-lg"
-                  className="font-body text-label-lg"
-                >
-                  View on GitHub
-                </span>
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  arrow_outward
-                </span>
-              </a>
+                View on GitHub
+                <md-icon slot="trailing-icon">
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    arrow_outward
+                  </span>
+                </md-icon>
+              </md-outlined-button>
             </div>
           </div>
         </div>

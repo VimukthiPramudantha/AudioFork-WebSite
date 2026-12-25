@@ -1,3 +1,14 @@
+:root {
+  --md-sys-color-primary: #0041a2;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-secondary-container: #dae2ff;
+  --md-sys-color-on-secondary-container: #001847;
+  --md-sys-color-outline: #737785;
+  --md-sys-color-surface-container-highest: #dfe1ec;
+  --md-ref-typeface-brand: 'Poppins', sans-serif;
+  --md-ref-typeface-plain: 'Poppins', sans-serif;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,

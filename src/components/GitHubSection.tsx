@@ -160,25 +160,18 @@ export function GitHubSection() {
             </p>
           </div>
 
-          <a
+          <md-filled-button
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-gutter-sm self-start md:self-auto px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
-            <span
-              data-design-text-token="label-lg"
-              className="font-body text-label-lg"
-            >
-              Explore Repository
-            </span>
-            <span
-              className="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-            >
-              arrow_outward
-            </span>
-          </a>
+            Explore Repository
+            <md-icon slot="trailing-icon">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                arrow_outward
+              </span>
+            </md-icon>
+          </md-filled-button>
         </div>
 
         {/* 4 M3 Metric Cards */}
