@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLatestRelease } from '../hooks/useLatestRelease';
 
 interface InstallerOption {
@@ -46,6 +47,7 @@ const getInstallers = (version: string): InstallerOption[] => [
 
 export function Download() {
   const { tag, version } = useLatestRelease();
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const installers = getInstallers(version);
   return (
     <section
@@ -70,7 +72,12 @@ export function Download() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-          {installers.map((item) => (
+          {installers.map((item, index) => {
+            const isHighlighted =
+              hoveredIndex === index ||
+              (hoveredIndex === null && Boolean(item.recommended));
+
+            return (
             <article
               key={item.title}
               className={`bg-light-surface-container-lowest rounded-xl p-gutter-xl${
@@ -113,14 +120,16 @@ export function Download() {
               </div>
               <footer>
                 <a
-                  href="https://github.com/VimukthiPramudantha/audiofork/releases/latest"
+                  href={`https://github.com/VimukthiPramudantha/audiofork/releases/download/${tag}/${item.filename}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
                   className={`w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full ${
-                    item.recommended
-                      ? 'bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:shadow-md'
-                      : 'bg-light-secondary-container text-light-on-secondary-container hover:shadow-sm'
-                  } transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary`}
+                    isHighlighted
+                      ? 'bg-light-primary text-light-on-primary shadow-md scale-[1.02]'
+                      : 'bg-light-secondary-container text-light-on-secondary-container scale-100'
+                  } transition-all duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary`}
                 >
                   <span
                     className="material-symbols-outlined text-[18px]"
@@ -137,7 +146,8 @@ export function Download() {
                 </a>
               </footer>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* System Requirements & Architecture Tonal Strip */}
