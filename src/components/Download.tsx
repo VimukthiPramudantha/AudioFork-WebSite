@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { useLatestRelease } from '../hooks/useLatestRelease';
+import { useLatestRelease, type ReleaseAsset } from '../hooks/useLatestRelease';
 
 interface InstallerOption {
   title: string;
   badge: string;
   filename: string;
+  downloadUrl: string;
+  downloadCount?: number;
   description: string;
   buttonLabel: string;
   buttonIcon: string;
@@ -12,43 +14,103 @@ interface InstallerOption {
   tabularFilename?: boolean;
 }
 
-const getInstallers = (version: string): InstallerOption[] => [
-  {
-    title: 'NSIS Installer',
-    badge: 'Recommended',
-    filename: `audiofork_${version}_x64-setup.exe`,
-    description:
-      'Guided setup with Start Menu shortcut and built-in one-tap updater support.',
-    buttonLabel: 'Download .exe',
+function assetToInstallerOption(asset: ReleaseAsset): InstallerOption {
+  const lower = asset.name.toLowerCase();
+
+  if (lower.endsWith('.exe') && lower.includes('portable')) {
+    return {
+      title: 'Portable Build',
+      badge: 'No Install',
+      filename: asset.name,
+      downloadUrl: asset.browserDownloadUrl,
+      downloadCount: asset.downloadCount,
+      description:
+        'Run directly from any folder or USB drive without modifying Windows registry entries.',
+      buttonLabel: 'Download Portable',
+      buttonIcon: 'folder_zip',
+    };
+  }
+
+  if (lower.endsWith('.exe')) {
+    return {
+      title: 'NSIS Installer',
+      badge: 'Recommended',
+      filename: asset.name,
+      downloadUrl: asset.browserDownloadUrl,
+      downloadCount: asset.downloadCount,
+      description:
+        'Guided setup with Start Menu shortcut and built-in one-tap updater support.',
+      buttonLabel: 'Download .exe',
+      buttonIcon: 'download',
+      recommended: true,
+      tabularFilename: true,
+    };
+  }
+
+  if (lower.endsWith('.msi')) {
+    return {
+      title: 'MSI Package',
+      badge: 'Windows Installer',
+      filename: asset.name,
+      downloadUrl: asset.browserDownloadUrl,
+      downloadCount: asset.downloadCount,
+      description:
+        'Standard Windows Installer package for clean system-wide deployment.',
+      buttonLabel: 'Download .msi',
+      buttonIcon: 'download',
+      tabularFilename: true,
+    };
+  }
+
+  if (lower.endsWith('.zip')) {
+    return {
+      title: 'ZIP Archive',
+      badge: 'Archive',
+      filename: asset.name,
+      downloadUrl: asset.browserDownloadUrl,
+      downloadCount: asset.downloadCount,
+      description:
+        'Compressed archive ready to extract and run on your system.',
+      buttonLabel: 'Download .zip',
+      buttonIcon: 'folder_zip',
+      tabularFilename: true,
+    };
+  }
+
+  const dotIndex = asset.name.lastIndexOf('.');
+  const ext = dotIndex !== -1 ? asset.name.slice(dotIndex) : '';
+  const extLabel = ext ? ext.slice(1).toUpperCase() : 'Release';
+
+  return {
+    title: `${extLabel} Package`,
+    badge: 'Package',
+    filename: asset.name,
+    downloadUrl: asset.browserDownloadUrl,
+    downloadCount: asset.downloadCount,
+    description: `Downloadable ${ext || 'release'} package from GitHub Releases.`,
+    buttonLabel: ext ? `Download ${ext}` : 'Download',
     buttonIcon: 'download',
-    recommended: true,
     tabularFilename: true,
-  },
-  {
-    title: 'MSI Package',
-    badge: 'Windows Installer',
-    filename: `audiofork_${version}_x64_en-US.msi`,
-    description:
-      'Standard Windows Installer package for clean system-wide deployment.',
-    buttonLabel: 'Download .msi',
-    buttonIcon: 'download',
-    tabularFilename: true,
-  },
-  {
-    title: 'Portable Build',
-    badge: 'No Install',
-    filename: 'audiofork-portable.exe',
-    description:
-      'Run directly from any folder or USB drive without modifying Windows registry entries.',
-    buttonLabel: 'Download Portable',
-    buttonIcon: 'folder_zip',
-  },
-];
+  };
+}
+
+function getGridClassName(count: number): string {
+  if (count === 1) {
+    return 'grid grid-cols-1 max-w-md gap-gutter-md items-stretch';
+  }
+  if (count === 2) {
+    return 'grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch';
+  }
+  if (count === 4) {
+    return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch';
+  }
+  return 'grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch';
+}
 
 export function Download() {
-  const { tag, version, assetDownloads } = useLatestRelease();
+  const { tag, assets } = useLatestRelease();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const installers = getInstallers(version);
+  const installers = assets.map(assetToInstallerOption);
   return (
     <section
       id="download"
@@ -71,7 +133,7 @@ export function Download() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <div className={getGridClassName(installers.length)}>
           {installers.map((item, index) => {
             const isHighlighted =
               hoveredIndex === index ||
@@ -79,7 +141,7 @@ export function Download() {
 
             return (
             <article
-              key={item.title}
+              key={item.filename}
               className={`bg-light-surface-container-lowest rounded-xl p-gutter-xl${
                 item.recommended ? ' shadow-sm ring-2 ring-light-primary/20' : ''
               } flex flex-col justify-between gap-gutter-lg h-full`}
@@ -120,7 +182,7 @@ export function Download() {
               </div>
               <footer className="flex flex-col gap-gutter-xs">
                 <a
-                  href={`https://github.com/VimukthiPramudantha/audiofork/releases/latest/download/${item.filename}`}
+                  href={item.downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => setHoveredIndex(index)}
@@ -148,8 +210,8 @@ export function Download() {
                   data-design-text-token="mono-sm"
                   className="font-mono text-mono-sm text-light-on-surface-variant text-center tabular-nums"
                 >
-                  {typeof assetDownloads[item.filename] === 'number'
-                    ? `${assetDownloads[item.filename].toLocaleString()} downloads`
+                  {typeof item.downloadCount === 'number'
+                    ? `${item.downloadCount.toLocaleString()} downloads`
                     : ' downloads'}
                 </p>
               </footer>
