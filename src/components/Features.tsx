@@ -75,6 +75,36 @@ const FEATURES: FeatureItem[] = [
     description:
       'Checks GitHub Releases automatically and installs updates right from Settings, alongside Light/Dark theme sync with Windows.',
   },
+  {
+    colSpan: 'lg:col-span-4',
+    padding: 'p-gutter-lg',
+    iconBoxSize: 'w-11 h-11',
+    iconSize: 'text-[22px]',
+    icon: 'rocket_launch',
+    title: 'Launch on Startup',
+    description:
+      'Start AudioFork automatically when Windows boots, minimized straight to the system tray so your audio routing is ready immediately.',
+  },
+  {
+    colSpan: 'lg:col-span-4',
+    padding: 'p-gutter-lg',
+    iconBoxSize: 'w-11 h-11',
+    iconSize: 'text-[22px]',
+    icon: 'bluetooth_audio',
+    title: 'Wireless & Bluetooth Routing',
+    description:
+      'Route individual apps to Bluetooth headphones, wireless speakers, or USB DACs seamlessly with automatic device reconnect handling.',
+  },
+  {
+    colSpan: 'lg:col-span-4',
+    padding: 'p-gutter-lg',
+    iconBoxSize: 'w-11 h-11',
+    iconSize: 'text-[22px]',
+    icon: 'upgrade',
+    title: 'App Update',
+    description:
+      'Stay up to date with built-in release notifications and seamless in-app updates directly from GitHub Releases.',
+  },
 ];
 
 export function Features() {
