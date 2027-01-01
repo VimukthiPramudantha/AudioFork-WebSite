@@ -5,6 +5,17 @@
 
 Official website for [AudioFork](https://github.com/VimukthiPramudantha/audiofork), a per-app Windows WASAPI audio router built with Rust and Tauri v2.
 
+## AudioFork
+
+AudioFork lets you route audio from individual Windows applications to different output devices, so you can control where each app plays without changing the system-wide default device.
+
+[![GitHub stars](https://img.shields.io/github/stars/VimukthiPramudantha/audiofork?style=flat)](https://github.com/VimukthiPramudantha/audiofork/stargazers)
+[![Latest release](https://img.shields.io/github/v/release/VimukthiPramudantha/audiofork)](https://github.com/VimukthiPramudantha/audiofork/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/VimukthiPramudantha/audiofork/total)](https://github.com/VimukthiPramudantha/audiofork/releases)
+[![Forks](https://img.shields.io/github/forks/VimukthiPramudantha/audiofork?style=flat)](https://github.com/VimukthiPramudantha/audiofork/network/members)
+
+Built with **Rust** and **Tauri 2**, AudioFork detects active Windows audio sessions and routes them to selected playback devices. Visit the [AudioFork repository](https://github.com/VimukthiPramudantha/audiofork) to explore the source code, or [download the latest release](https://github.com/VimukthiPramudantha/audiofork/releases/latest).
+
 ## Tech Stack
 
 - **Framework**: React 19, TypeScript, and Vite
