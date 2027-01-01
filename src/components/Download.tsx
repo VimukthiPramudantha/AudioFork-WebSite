@@ -110,7 +110,9 @@ function getGridClassName(count: number): string {
 export function Download() {
   const { tag, assets } = useLatestRelease();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const installers = assets.map(assetToInstallerOption);
+  const installers = assets
+    .filter((asset) => !asset.name.toLowerCase().endsWith('.sig'))
+    .map(assetToInstallerOption);
   return (
     <section
       id="download"
