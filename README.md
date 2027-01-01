@@ -1,41 +1,67 @@
 # AudioFork Website
 
-Official landing page for [AudioFork](https://github.com/VimukthiPramudantha/audiofork) — a per-app Windows WASAPI audio router built with Rust and Tauri v2.
+[![CI](https://github.com/VimukthiPramudantha/AudioFork-WebSite/actions/workflows/ci.yml/badge.svg)](https://github.com/VimukthiPramudantha/AudioFork-WebSite/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/VimukthiPramudantha/AudioFork-WebSite)](LICENSE)
+
+Official website for [AudioFork](https://github.com/VimukthiPramudantha/audiofork), a per-app Windows WASAPI audio router built with Rust and Tauri v2.
 
 ## Tech Stack
 
-- **Framework**: React 19 + TypeScript + Vite
+- **Framework**: React 19, TypeScript, and Vite
 - **Design System**: Google Material Design 3 (M3) with Poppins & Roboto Mono typography
 - **Linting**: Oxlint
-- **Hosting & Caching**: Netlify + Netlify Functions (`netlify/functions/github-stats.ts`)
-- **CI**: GitHub Actions (`.github/workflows/ci.yml`)
+- **Hosting**: Netlify
+- **CI**: GitHub Actions
 
 ## Features
 
-- **Dynamic GitHub Release Integration**: Automatically fetches the latest release tag and links installer downloads (`.exe`, `.msi`, portable) directly to the versioned GitHub Release assets.
-- **Live GitHub Telemetry**: Displays repository stars, forks, releases, latest & all-time downloads, CI/CD deployment status, and contributors with 12-hour Netlify CDN caching (and 12-hour `localStorage` fallback locally).
-- **Animated Theme Switcher**: Circular reveal light/dark theme transition using the View Transitions API, plus theme-adaptive browser favicons.
+- **GitHub releases** — Loads the latest release and links `.exe`, `.msi`, and portable installer assets.
+- **Repository telemetry** — Shows stars, forks, releases, download totals, CI status, and contributors.
+- **Cached data** — Uses Netlify CDN caching for GitHub data and a browser fallback for local sessions.
+- **Adaptive theme** — Provides an animated light/dark theme switcher and theme-aware favicons.
+- **Responsive interface** — Uses Material Design 3 components and layouts across desktop and mobile.
 
 ## Development
 
+Requirements: Node.js 22 or newer.
+
 ```bash
-# Install dependencies
 npm install
-
-# Start local dev server
 npm run dev
+```
 
-# Lint
+The development server is available at the local URL printed by Vite.
+
+## Available Scripts
+
+```bash
+# Run Oxlint
 npm run lint
 
 # Production build
 npm run build
+
+# Preview the production build
+npm run preview
 ```
 
 ## Netlify Deployment
 
-The site is configured for Netlify hosting:
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-- **Functions directory**: `netlify/functions`
-- **Optional environment variable**: Set `GITHUB_TOKEN` in Netlify site settings to raise GitHub API rate limits for `netlify/functions/github-stats.ts`.
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Functions directory | `netlify/functions` |
+
+Set `GITHUB_TOKEN` in the Netlify site environment variables to raise the GitHub API rate limit for `netlify/functions/github-stats.ts`. The function works without a token but may encounter anonymous API rate limits.
+
+## Project Structure
+
+```text
+src/
+  components/           Landing page sections
+  hooks/                React hooks
+  assets/               Logos and images
+netlify/functions/      GitHub data API
+.github/workflows/      CI workflow
+```
